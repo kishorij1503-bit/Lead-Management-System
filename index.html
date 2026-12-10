@@ -1,0 +1,580 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeadFlow - Lead Management CRM</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- LOGIN SCREEN -->
+    <div id="authScreen" class="auth-screen">
+        <div class="auth-card">
+            <div class="brand auth-brand">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>LeadFlow</span>
+            </div>
+            <h2 id="authTitle">Welcome Back</h2>
+            <p class="muted">Sign in to manage your leads</p>
+
+            <form id="authForm">
+                <div id="registerNameGroup" class="form-group hidden">
+                    <label>Full Name</label>
+                    <input type="text" id="authName" placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="authEmail" placeholder="Enter email" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="authPassword" placeholder="Enter password" required minlength="4">
+                </div>
+                <button class="btn btn-primary full-width" type="submit" id="authSubmit">Login</button>
+            </form>
+
+            <p class="auth-switch">
+                <span id="authSwitchText">Don't have an account?</span>
+                <a href="#" id="authSwitch">Register</a>
+            </p>
+            <p class="auth-note">Demo authentication: accounts are stored only in this browser.</p>
+        </div>
+    </div>
+
+    <!-- APPLICATION -->
+    <div id="app" class="app hidden">
+
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>LeadFlow</span>
+            </div>
+
+            <div class="sidebar-label">WORKSPACE</div>
+            <nav>
+                <a href="#" class="nav-link active" data-page="dashboard">
+                    <i class="fa-solid fa-house"></i> Dashboard
+                </a>
+                <a href="#" class="nav-link" data-page="leads">
+                    <i class="fa-solid fa-users"></i> Lead List
+                </a>
+                <a href="#" class="nav-link" data-page="addLead">
+                    <i class="fa-solid fa-user-plus"></i> Add Lead
+                </a>
+                <a href="#" class="nav-link" data-page="kanban">
+                    <i class="fa-solid fa-table-columns"></i> Kanban Board
+                </a>
+                <a href="#" class="nav-link" data-page="followups">
+                    <i class="fa-solid fa-calendar-check"></i> Follow-ups
+                </a>
+                <a href="#" class="nav-link" data-page="conversion">
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i> Conversion
+                </a>
+                <a href="#" class="nav-link" data-page="reports">
+                    <i class="fa-solid fa-chart-pie"></i> Reports
+                </a>
+                <a href="#" class="nav-link" data-page="users">
+                    <i class="fa-solid fa-user-gear"></i> User Management
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-label">PREFERENCES</div>
+                <button class="nav-link sidebar-button" id="themeToggle">
+                    <i class="fa-solid fa-moon"></i> Dark Mode
+                </button>
+                <button class="nav-link sidebar-button" id="logoutBtn">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <button class="menu-button" id="menuToggle" aria-label="Open menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div>
+                    <h2 id="pageHeading">Dashboard</h2>
+                    <p class="muted" id="pageSubheading">Overview of your sales activity</p>
+                </div>
+                <div class="topbar-user">
+                    <div class="avatar" id="topAvatar">U</div>
+                    <div>
+                        <strong id="topUserName">User</strong>
+                        <small id="topUserEmail">user@example.com</small>
+                    </div>
+                </div>
+            </header>
+
+            <div class="page-container">
+
+                <!-- DASHBOARD -->
+                <section class="page active" id="dashboard">
+                    <div class="welcome-row">
+                        <div>
+                            <h1>Good to see you! 👋</h1>
+                            <p class="muted">Here is what's happening with your leads today.</p>
+                        </div>
+                        <button class="btn btn-primary" data-goto="addLead">
+                            <i class="fa-solid fa-plus"></i> Add New Lead
+                        </button>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon green"><i class="fa-solid fa-users"></i></div>
+                            <p>Total Leads</p>
+                            <h2 id="totalLeads">0</h2>
+                            <small>All registered leads</small>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon blue"><i class="fa-solid fa-phone"></i></div>
+                            <p>Contacted</p>
+                            <h2 id="contactedLeads">0</h2>
+                            <small>Leads contacted</small>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon purple"><i class="fa-solid fa-star"></i></div>
+                            <p>Qualified</p>
+                            <h2 id="qualifiedLeads">0</h2>
+                            <small>Potential customers</small>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon orange"><i class="fa-solid fa-trophy"></i></div>
+                            <p>Converted</p>
+                            <h2 id="convertedLeads">0</h2>
+                            <small>Successful conversions</small>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid secondary-stats">
+                        <div class="stat-card compact">
+                            <p>Conversion Rate</p>
+                            <h2 id="conversionRate">0%</h2>
+                        </div>
+                        <div class="stat-card compact">
+                            <p>Pending Follow-ups</p>
+                            <h2 id="pendingFollowups">0</h2>
+                        </div>
+                        <div class="stat-card compact">
+                            <p>Lost Leads</p>
+                            <h2 id="lostLeads">0</h2>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <h3>Lead Pipeline</h3>
+                                    <p class="muted">Lead distribution by status</p>
+                                </div>
+                            </div>
+                            <div id="pipelineChart" class="chart-area"></div>
+                        </div>
+                        <div class="panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <h3>Lead Sources</h3>
+                                    <p class="muted">Where your leads come from</p>
+                                </div>
+                            </div>
+                            <div id="sourceChart" class="chart-area"></div>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Recent Leads</h3>
+                                <p class="muted">Recently added leads</p>
+                            </div>
+                            <button class="btn btn-light btn-small" data-goto="leads">View All</button>
+                        </div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Source</th>
+                                        <th>Status</th>
+                                        <th>Score</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentLeadsTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- LEAD LIST -->
+                <section class="page" id="leads">
+                    <div class="section-heading">
+                        <div>
+                            <h1>Lead Management</h1>
+                            <p class="muted">Search, filter, edit and manage all your leads.</p>
+                        </div>
+                        <button class="btn btn-primary" data-goto="addLead">
+                            <i class="fa-solid fa-plus"></i> Add Lead
+                        </button>
+                    </div>
+
+                    <div class="panel">
+                        <div class="toolbar">
+                            <input type="search" id="leadSearch" placeholder="Search name, email or company...">
+                            <select id="statusFilter">
+                                <option value="">All Statuses</option>
+                                <option>New</option>
+                                <option>Contacted</option>
+                                <option>Qualified</option>
+                                <option>Lost</option>
+                                <option>Converted</option>
+                            </select>
+                            <select id="sourceFilter">
+                                <option value="">All Sources</option>
+                                <option>Website</option>
+                                <option>Social Media</option>
+                                <option>Referral</option>
+                                <option>Email Campaign</option>
+                                <option>Advertisement</option>
+                                <option>Other</option>
+                            </select>
+                            <select id="sortLeads">
+                                <option value="newest">Newest First</option>
+                                <option value="oldest">Oldest First</option>
+                                <option value="name">Name A-Z</option>
+                                <option value="score">Highest Score</option>
+                            </select>
+                            <button class="btn btn-light" id="exportCsvBtn">
+                                <i class="fa-solid fa-download"></i> Export CSV
+                            </button>
+                        </div>
+
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Lead</th>
+                                        <th>Company</th>
+                                        <th>Source</th>
+                                        <th>Status</th>
+                                        <th>Score</th>
+                                        <th>Date Added</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="leadsTable"></tbody>
+                            </table>
+                        </div>
+                        <p class="table-footer" id="leadCount"></p>
+                    </div>
+                </section>
+
+                <!-- ADD / EDIT LEAD -->
+                <section class="page" id="addLead">
+                    <div class="section-heading">
+                        <div>
+                            <h1 id="leadFormHeading">Add New Lead</h1>
+                            <p class="muted">Enter contact details and lead information.</p>
+                        </div>
+                    </div>
+
+                    <div class="panel form-panel">
+                        <form id="leadForm">
+                            <input type="hidden" id="editLeadId">
+
+                            <h3>Contact Information</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Full Name *</label>
+                                    <input id="leadName" required placeholder="Enter full name">
+                                </div>
+                                <div class="form-group">
+                                    <label>Email Address *</label>
+                                    <input id="leadEmail" type="email" required placeholder="name@example.com">
+                                </div>
+                                <div class="form-group">
+                                    <label>Phone Number *</label>
+                                    <input id="leadPhone" type="tel" required placeholder="Enter phone number">
+                                </div>
+                                <div class="form-group">
+                                    <label>Company</label>
+                                    <input id="leadCompany" placeholder="Company name">
+                                </div>
+                                <div class="form-group">
+                                    <label>Job Title</label>
+                                    <input id="leadJob" placeholder="Job title">
+                                </div>
+                                <div class="form-group">
+                                    <label>Lead Source *</label>
+                                    <select id="leadSource" required>
+                                        <option value="">Select source</option>
+                                        <option>Website</option>
+                                        <option>Social Media</option>
+                                        <option>Referral</option>
+                                        <option>Email Campaign</option>
+                                        <option>Advertisement</option>
+                                        <option>Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Status</label>
+                                    <select id="leadStatus">
+                                        <option>New</option>
+                                        <option>Contacted</option>
+                                        <option>Qualified</option>
+                                        <option>Lost</option>
+                                        <option>Converted</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Estimated Value (₹)</label>
+                                    <input id="leadValue" type="number" min="0" placeholder="0">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Notes</label>
+                                <textarea id="leadNotes" rows="4" placeholder="Add information about this lead..."></textarea>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="reset" class="btn btn-light" id="cancelLeadForm">Cancel</button>
+                                <button type="submit" class="btn btn-primary" id="saveLeadBtn">Save Lead</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- KANBAN -->
+                <section class="page" id="kanban">
+                    <div class="section-heading">
+                        <div>
+                            <h1>Sales Pipeline</h1>
+                            <p class="muted">Move leads through the sales process.</p>
+                        </div>
+                    </div>
+                    <div class="kanban-board" id="kanbanBoard"></div>
+                    <p class="muted helper-text">Use the status selector on each card to move a lead to another stage.</p>
+                </section>
+
+                <!-- FOLLOW UPS -->
+                <section class="page" id="followups">
+                    <div class="section-heading">
+                        <div>
+                            <h1>Follow-up Scheduler</h1>
+                            <p class="muted">Schedule calls, meetings and reminders.</p>
+                        </div>
+                    </div>
+
+                    <div class="panel form-panel">
+                        <h3>Schedule a Follow-up</h3>
+                        <form id="followupForm">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Select Lead *</label>
+                                    <select id="followupLead" required></select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Activity Type *</label>
+                                    <select id="followupType" required>
+                                        <option>Phone Call</option>
+                                        <option>Meeting</option>
+                                        <option>Email</option>
+                                        <option>Demo</option>
+                                        <option>Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Date *</label>
+                                    <input type="date" id="followupDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Time *</label>
+                                    <input type="time" id="followupTime" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Notes</label>
+                                <textarea id="followupNotes" rows="2" placeholder="Purpose of follow-up"></textarea>
+                            </div>
+                            <button class="btn btn-primary" type="submit">Schedule Follow-up</button>
+                        </form>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-heading">
+                            <h3>Scheduled Activities</h3>
+                            <select id="followupFilter">
+                                <option value="all">All Activities</option>
+                                <option value="pending">Pending</option>
+                                <option value="completed">Completed</option>
+                            </select>
+                        </div>
+                        <div id="followupList" class="activity-list"></div>
+                    </div>
+                </section>
+
+                <!-- CONVERSION -->
+                <section class="page" id="conversion">
+                    <div class="section-heading">
+                        <div>
+                            <h1>Lead Conversion</h1>
+                            <p class="muted">Convert qualified leads into customers.</p>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-heading">
+                            <h3>Qualified Leads</h3>
+                        </div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Company</th>
+                                        <th>Email</th>
+                                        <th>Estimated Value</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="conversionTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-heading"><h3>Converted Customers</h3></div>
+                        <div id="customerList" class="customer-grid"></div>
+                    </div>
+                </section>
+
+                <!-- REPORTS -->
+                <section class="page" id="reports">
+                    <div class="section-heading">
+                        <div>
+                            <h1>Reports & Analytics</h1>
+                            <p class="muted">Understand lead performance and conversion trends.</p>
+                        </div>
+                        <button class="btn btn-light" id="reportExportBtn">
+                            <i class="fa-solid fa-download"></i> Export Report
+                        </button>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <p>Total Leads</p><h2 id="reportTotal">0</h2>
+                        </div>
+                        <div class="stat-card">
+                            <p>Conversion Rate</p><h2 id="reportRate">0%</h2>
+                        </div>
+                        <div class="stat-card">
+                            <p>Qualified Leads</p><h2 id="reportQualified">0</h2>
+                        </div>
+                        <div class="stat-card">
+                            <p>Lost Leads</p><h2 id="reportLost">0</h2>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="panel">
+                            <h3>Lead Status Analysis</h3>
+                            <div id="reportStatusChart" class="chart-area"></div>
+                        </div>
+                        <div class="panel">
+                            <h3>Lead Source Analysis</h3>
+                            <div id="reportSourceChart" class="chart-area"></div>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <h3>Lead Performance Details</h3>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr><th>Status</th><th>Number of Leads</th><th>Percentage</th></tr>
+                                </thead>
+                                <tbody id="reportTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- USER MANAGEMENT -->
+                <section class="page" id="users">
+                    <div class="section-heading">
+                        <div>
+                            <h1>User Management</h1>
+                            <p class="muted">View the current demo account and manage your profile.</p>
+                        </div>
+                    </div>
+
+                    <div class="panel form-panel">
+                        <h3>My Profile</h3>
+                        <form id="profileForm">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Full Name</label>
+                                    <input id="profileName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Email Address</label>
+                                    <input id="profileEmail" type="email" required>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" type="submit">Update Profile</button>
+                        </form>
+                    </div>
+
+                    <div class="panel">
+                        <h3>Registered Demo Accounts</h3>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead><tr><th>Name</th><th>Email</th><th>Account Type</th></tr></thead>
+                                <tbody id="usersTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="notice">
+                        <i class="fa-solid fa-circle-info"></i>
+                        This is a frontend demonstration. Authentication is not server-secured and does not replace production user management.
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- LEAD DETAIL MODAL -->
+    <div class="modal hidden" id="detailModal">
+        <div class="modal-card large-modal">
+            <button class="modal-close" data-close="detailModal">&times;</button>
+            <div id="leadDetailContent"></div>
+        </div>
+    </div>
+
+    <!-- CONVERSION CONFIRMATION MODAL -->
+    <div class="modal hidden" id="convertModal">
+        <div class="modal-card">
+            <button class="modal-close" data-close="convertModal">&times;</button>
+            <h2>Convert Lead</h2>
+            <p>Are you sure you want to convert this lead into a customer?</p>
+            <p id="convertLeadName" class="conversion-name"></p>
+            <input type="hidden" id="convertLeadId">
+            <div class="form-actions">
+                <button class="btn btn-light" data-close="convertModal">Cancel</button>
+                <button class="btn btn-primary" id="confirmConvertBtn">Convert Customer</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
